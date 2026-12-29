@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
+import ServiceFlipCard from "@/components/service-flip-card";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -165,44 +166,14 @@ export default function ServicesPage() {
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {brand.services.map((service, index) => {
-              const Icon = serviceIcons[index];
-
-              return (
-                <Link
-                  key={service.id}
-                  href={`/services/${service.id}`}
-                  className="group flex min-h-[290px] flex-col border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#078C55] hover:shadow-xl"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="flex h-14 w-14 items-center justify-center bg-[#EAF5EF] text-[#078C55] transition group-hover:bg-[#078C55] group-hover:text-white">
-                      <Icon size={27} />
-                    </span>
-
-                    <span className="text-sm font-bold tracking-widest text-slate-300">
-                      {service.number}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-8 text-xl font-bold text-[#064477] transition group-hover:text-[#078C55]">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-3 flex-1 text-sm leading-7 text-slate-500">
-                    {service.description}
-                  </p>
-
-                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#078C55]">
-                    Explore this service
-                    <ArrowUpRight
-                      size={17}
-                      className="transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+  {brand.services.map((service, index) => (
+    <ServiceFlipCard
+      key={service.id}
+      service={service}
+      index={index}
+    />
+  ))}
+</div>
         </div>
       </section>
 

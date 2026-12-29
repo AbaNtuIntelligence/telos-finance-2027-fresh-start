@@ -1,9 +1,9 @@
-
+﻿
 @import "tailwindcss";
 
 /* ==========================================
    TELOS FINANCE & CONSOLIDATION
-   PREMIUM WEBSITE DESIGN SYSTEM — 2027
+   PREMIUM WEBSITE DESIGN SYSTEM â€” 2027
 ========================================== */
 
 :root {
@@ -401,7 +401,7 @@ p {
 
 
 /* ==========================================
-   TELOS 2027 — HOMEPAGE DESIGN
+   TELOS 2027 â€” HOMEPAGE DESIGN
 ========================================== */
 
 .home-page {
@@ -1003,7 +1003,7 @@ p {
 
 
 /* ==========================================
-   TELOS 2027 — PREMIUM FOOTER
+   TELOS 2027 â€” PREMIUM FOOTER
 ========================================== */
 
 .site-footer {
@@ -1209,3 +1209,123 @@ p {
     padding-block: 22px;
   }
 }
+
+/* ==========================================
+   TELOS — DEFINITIVE 3D SERVICE FLIP SYSTEM
+========================================== */
+
+.service-flip-card {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+  perspective-origin: center;
+  cursor: pointer;
+}
+
+.service-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateY(0deg);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.22, 0.68, 0.18, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-flip-card:hover .service-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.service-flip-card.is-flipped .service-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.service-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.service-flip-front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.service-flip-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-flip-inner {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ==========================================
+   TELOS — FORCE TRUE 3D Y-AXIS CARD ROTATION
+========================================== */
+
+.service-flip-card {
+  position: relative !important;
+  perspective: 1400px !important;
+  -webkit-perspective: 1400px !important;
+  transform: none !important;
+  transform-style: flat !important;
+  overflow: visible !important;
+}
+
+.service-flip-card > .service-flip-inner {
+  position: relative !important;
+  width: 100% !important;
+  height: 340px !important;
+  transform: rotateY(0deg) !important;
+  transform-origin: center center !important;
+  transform-style: preserve-3d !important;
+  -webkit-transform-style: preserve-3d !important;
+  transition: transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+/* Actual desktop 180-degree rotation */
+@media (hover: hover) and (pointer: fine) {
+  .service-flip-card:hover > .service-flip-inner {
+    transform: rotateY(180deg) !important;
+  }
+}
+
+/* Touch-device toggle */
+.service-flip-card.is-flipped > .service-flip-inner {
+  transform: rotateY(180deg) !important;
+}
+
+.service-flip-card .service-flip-face {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+.service-flip-card .service-flip-front {
+  transform: rotateY(0deg) translateZ(1px) !important;
+}
+
+.service-flip-card .service-flip-back {
+  transform: rotateY(180deg) translateZ(1px) !important;
+}
+
+/* Prevent the outer card from performing a separate tilt */
+.service-flip-card:hover {
+  transform: none !important;
+}
+
+

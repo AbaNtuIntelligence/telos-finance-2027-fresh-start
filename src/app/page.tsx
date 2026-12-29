@@ -1,7 +1,9 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
+import ServiceFlipCard from "@/components/service-flip-card";
+import { ArrowUpRight } from "lucide-react";
 
 
 const slides = [
@@ -178,7 +180,7 @@ export default function HomePage() {
             <div className="home-hero-actions">
               <a className="home-button home-button-orange" href={slide.href}>
                 {slide.primary}
-                <span aria-hidden="true">↗</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
               </a>
 
               <a
@@ -235,7 +237,7 @@ export default function HomePage() {
               conversation should begin with respect, clarity and purpose.
             </p>
             <a className="home-text-link" href="/about">
-              Discover TELOS <span aria-hidden="true">→</span>
+              Discover TELOS <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -258,7 +260,7 @@ export default function HomePage() {
               something left to save.
             </p>
             <a className="home-button home-button-outline" href="/our-approach">
-              Our approach <span aria-hidden="true">↗</span>
+              Our approach <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -278,24 +280,22 @@ export default function HomePage() {
             </div>
 
             <a className="home-text-link" href="/services">
-              View all services <span aria-hidden="true">→</span>
+              View all services <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
 
-          <div className="home-service-grid">
-            {services.map((service) => (
-              <a
-                className="home-service-card"
-                href={service.href}
+          <div className="home-service-grid home-flip-service-grid">
+            {services.map((service, index) => (
+              <ServiceFlipCard
                 key={service.number}
-              >
-                <span className="home-service-number">{service.number}</span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span className="home-card-link">
-                  Explore service <span aria-hidden="true">↗</span>
-                </span>
-              </a>
+                index={index}
+                service={{
+                  number: service.number,
+                  title: service.title,
+                  description: service.description,
+                  href: service.href,
+                }}
+              />
             ))}
           </div>
         </div>
@@ -370,7 +370,7 @@ export default function HomePage() {
               outcome is guaranteed.
             </p>
             <a className="home-button home-button-outline" href="/important-information">
-              Read important information <span aria-hidden="true">↗</span>
+              Read important information <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -388,7 +388,7 @@ export default function HomePage() {
 
           <div className="home-hero-actions">
             <a className="home-button home-button-orange" href="/contact">
-              Contact TELOS <span aria-hidden="true">↗</span>
+              Contact TELOS <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a
               className="home-button home-button-green"
@@ -402,7 +402,7 @@ export default function HomePage() {
 
           <div className="home-contact-line">
             <a href="tel:0739535702">073 953 5702</a>
-            <span>·</span>
+            { "\u00B7" }
             <a href="mailto:info@telosfinanceconsolidation.co.za">
               info@telosfinanceconsolidation.co.za
             </a>
@@ -412,3 +412,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+
