@@ -38,7 +38,7 @@ export default function SiteHeader() {
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
   return (
-    <header className="relative z-50 w-full bg-white">
+    <header className="sticky top-0 z-[100] w-full bg-white shadow-sm">
       {/* CONTACT STRIP */}
       <div className="bg-[#021F3A] text-white">
         <div className="mx-auto flex min-h-10 max-w-[1440px] items-center justify-between px-5 text-xs sm:px-8 lg:px-10">
@@ -154,41 +154,51 @@ export default function SiteHeader() {
         </div>
       </div>
 
+     
       {/* MOBILE NAVIGATION */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="absolute left-0 top-full z-50 max-h-[calc(100vh-120px)] w-full overflow-y-auto border-t border-slate-100 bg-white px-6 py-5 shadow-2xl lg:hidden"
+          className="absolute left-0 top-full z-[110] max-h-[calc(100dvh-128px)] w-full overscroll-contain overflow-y-auto border-t border-slate-100 bg-white px-5 py-6 shadow-2xl lg:hidden sm:px-8"
         >
-          <div className="flex flex-col">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-2">
+
             {navigation.map((item) => (
-              <div key={item.href} className="border-b border-slate-100">
+              <div key={item.href}>
                 {item.dropdown ? (
                   <>
                     <button
                       type="button"
                       onClick={() => setServicesOpen((open) => !open)}
                       aria-expanded={servicesOpen}
-                      className="flex w-full items-center justify-between py-4 text-left text-sm font-semibold text-[#18344D]"
+                      className={`group flex w-full items-center justify-between rounded-xl px-4 py-4 text-left text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078C55] ${
+                        servicesOpen
+                          ? "bg-[#078C55]/10 text-[#056D43]"
+                          : "text-[#18344D] hover:bg-[#078C55]/10 hover:text-[#056D43] active:scale-[0.99]"
+                      }`}
                     >
-                      {item.label}
+                      <span className="flex items-center gap-3">
+                        <span className="h-2 w-2 rounded-full bg-[#F7941D] transition-transform duration-200 group-hover:scale-125" />
+                        {item.label}
+                      </span>
 
                       <ChevronDown
-                        size={17}
-                        className={`transition-transform ${
-                          servicesOpen ? "rotate-180" : ""
+                        size={18}
+                        className={`transition-transform duration-300 ${
+                          servicesOpen ? "rotate-180 text-[#078C55]" : ""
                         }`}
                       />
                     </button>
 
                     {servicesOpen && (
-                      <div className="pb-3 pl-4">
+                      <div className="ml-4 mt-2 space-y-1 border-l-2 border-[#078C55]/20 pb-3 pl-4">
                         <Link
                           href="/services"
                           onClick={closeMobile}
-                          className="block py-3 text-sm font-bold text-[#078C55]"
+                          className="flex items-center justify-between rounded-lg bg-[#064477]/5 px-4 py-3 text-sm font-bold text-[#064477] transition-all duration-200 hover:bg-[#064477]/10 hover:pl-5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078C55]"
                         >
                           Explore all services
+                          <ArrowUpRight size={16} />
                         </Link>
 
                         {brand.services.map((service) => (
@@ -196,9 +206,20 @@ export default function SiteHeader() {
                             key={service.id}
                             href={`/services/${service.id}`}
                             onClick={closeMobile}
-                            className="block py-2.5 text-sm text-slate-500 transition hover:text-[#078C55]"
+                            className="group flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-600 transition-all duration-200 hover:bg-[#078C55]/10 hover:pl-5 hover:text-[#056D43] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078C55]"
                           >
-                            {service.title}
+                            <span className="text-[10px] font-bold tracking-wider text-[#F7941D]">
+                              {service.number}
+                            </span>
+
+                            <span className="flex-1">
+                              {service.title}
+                            </span>
+
+                            <ArrowUpRight
+                              size={14}
+                              className="opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                            />
                           </Link>
                         ))}
                       </div>
@@ -208,26 +229,50 @@ export default function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={closeMobile}
-                    className="block py-4 text-sm font-semibold text-[#18344D]"
+                    className="group flex items-center justify-between rounded-xl px-4 py-4 text-sm font-bold text-[#18344D] transition-all duration-200 hover:bg-[#078C55]/10 hover:text-[#056D43] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078C55]"
                   >
-                    {item.label}
+                    <span className="flex items-center gap-3">
+                      <span className="h-2 w-2 rounded-full bg-slate-200 transition-colors duration-200 group-hover:bg-[#F7941D]" />
+                      {item.label}
+                    </span>
+
+                    <ArrowUpRight
+                      size={16}
+                      className="text-slate-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#078C55]"
+                    />
                   </Link>
                 )}
               </div>
             ))}
+
           </div>
 
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 flex items-center justify-center gap-2 bg-[#078C55] px-5 py-4 text-sm font-bold text-white"
-          >
-            <MessageCircle size={17} />
-            Talk to Happiness on WhatsApp
-          </a>
+          {/* MOBILE CONTACT ACTION */}
+          <div className="mx-auto mt-6 max-w-[1440px] border-t border-slate-100 pt-5">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex w-full items-center justify-between rounded-xl bg-[#078C55] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-green-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#056D43] hover:shadow-xl active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7941D] focus-visible:ring-offset-2"
+            >
+              <span className="flex items-center gap-3">
+                <MessageCircle size={19} />
+                Talk to Happiness on WhatsApp
+              </span>
+
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </a>
+
+            <p className="mt-4 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
+              TELOS Finance &amp; Consolidation
+            </p>
+          </div>
         </nav>
       )}
+
     </header>
   );
 }
