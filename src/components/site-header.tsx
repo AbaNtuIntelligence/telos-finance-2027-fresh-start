@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Image from "next/image";
 import {
   Menu,
   X,
@@ -71,20 +72,23 @@ export default function SiteHeader() {
       {/* MAIN HEADER */}
       <div className="border-b border-slate-100 bg-white">
         <div className="mx-auto flex min-h-[88px] max-w-[1440px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
-          <Link
-            href="/"
-            onClick={closeMobile}
-            aria-label="TELOS Finance and Consolidation home"
-            className="flex shrink-0 flex-col"
-          >
-            <span className="text-[30px] font-extrabold leading-none tracking-[0.12em] text-[#064477]">
-              TELOS<span className="text-[#078C55]">.</span>
-            </span>
+          
+<Link
+  href="/"
+  onClick={closeMobile}
+  aria-label="TELOS Finance and Consolidation home"
+  className="flex shrink-0 items-center transition-opacity duration-300 hover:opacity-85"
+>
+  <Image
+    src="/images/telos-logo.png"
+    alt="TELOS Finance & Consolidation"
+    width={180}
+    height={120}
+    priority
+    className="h-[64px] w-auto object-contain sm:h-[72px]"
+  />
+</Link>
 
-            <span className="mt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-              Finance &amp; Consolidation
-            </span>
-          </Link>
 
           {/* DESKTOP NAVIGATION */}
           <nav

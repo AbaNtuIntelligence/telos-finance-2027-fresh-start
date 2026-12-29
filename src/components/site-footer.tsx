@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 
 const services = [
   { label: "Vehicle Finance", href: "/services/vehicle-finance" },
@@ -24,10 +25,19 @@ export default function SiteFooter() {
       <div className="container">
         <div className="site-footer__main">
           <div className="site-footer__brand">
-            <Link href="/" className="site-footer__logo">
-              TELOS<span>.</span>
-            </Link>
-
+<Link
+  href="/"
+  aria-label="TELOS Finance and Consolidation home"
+  className="inline-flex shrink-0 items-center rounded-lg bg-white p-3 transition-opacity duration-300 hover:opacity-90"
+>
+  <Image
+    src="/images/telos-logo.png"
+    alt="TELOS Finance & Consolidation"
+    width={200}
+    height={140}
+    className="h-[90px] w-auto object-contain"
+  />
+</Link>
             <p className="site-footer__tagline">
               Restoring your God-given purpose.
             </p>
